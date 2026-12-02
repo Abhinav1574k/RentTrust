@@ -3,7 +3,7 @@ services:
     name: renttrust-api
     runtime: python
     rootDir: backend
-    plan: starter
+    plan: free
     buildCommand: pip install -r requirements.txt
     # Single worker (--workers 1) is required while WebSocket ConnectionManager and AI rate-limit state are in-memory.
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*' --workers 1

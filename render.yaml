@@ -1,0 +1,56 @@
+services:
+  - type: web
+    name: renttrust-api
+    runtime: python
+    rootDir: backend
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    # Single worker (--workers 1) is required while WebSocket ConnectionManager and AI rate-limit state are in-memory.
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*' --workers 1
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_NAME
+        value: RentTrust API
+      - key: APP_VERSION
+        value: 0.4.0
+      - key: API_PREFIX
+        value: /api
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: renttrust
+      - key: CORS_ORIGINS
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: JWT_ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: COOKIE_NAME
+        value: renttrust_access_token
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: DOCUMENT_STORAGE_BACKEND
+        value: cloudinary
+      - key: PROPERTY_IMAGE_STORAGE_BACKEND
+        value: cloudinary
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: REQUIRE_VERIFIED_OWNER_TO_PUBLISH
+        value: "true"
+      - key: REQUIRE_VERIFIED_PROPERTY_TO_PUBLISH
+        value: "true"
+

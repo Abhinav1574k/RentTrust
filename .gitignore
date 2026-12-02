@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment files
+.env
+backend/.env
+frontend/.env
+.env.*.local
+
+# Private uploaded verification documents & local images (never commit)
+private_storage/
+property_images/
+backend/private_storage/
+backend/property_images/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

@@ -132,7 +132,11 @@ async def _generate_with_gemini(
         ) from exc
     except genai_errors.APIError as exc:
         code = getattr(exc, "code", None)
-        logger.warning("Gemini APIError encountered (status=%s)", code)
+        logger.warning(
+    "Gemini APIError encountered (status=%s, message=%s)",
+    code,
+    getattr(exc, "message", str(exc)),
+)
         if code == 429:
             raise AIUnavailableError(
                 "Gemini AI quota limit temporarily reached. Please try again shortly."
